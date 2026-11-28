@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b45">
+  <title>CI Grocery | Fresh Groceries Delivered</title>
+  <meta name="description" content="Order daily groceries online from CI Grocery in Chakiapara and Nanaighat, Darrang.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">CI</span><span><strong>CI Grocery</strong><small>Freshness at your doorstep</small></span></a>
+    <button class="cart-button" id="open-cart" aria-label="Open shopping cart">Cart <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">LOCAL GROCERY • HOME DELIVERY</span>
+        <h1>Your daily groceries,<br><em>made easy.</em></h1>
+        <p>Shop everyday essentials from CI Grocery. Order online and get them delivered in Chakiapara, Nanaighat and nearby areas.</p>
+        <a class="primary-link" href="#products">Shop groceries <span>→</span></a>
+        <div class="delivery-note">📍 Serving Chakiapara · Nanaighat · Darrang</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a grocery basket">
+        <div class="sun"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div>
+        <div class="basket"><span>🥬</span><span>🥕</span><span>🍎</span><span>🥖</span><span>🥛</span></div>
+        <div class="hero-sticker">FRESH<br>EVERY DAY</div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div><span>🛵</span><strong>Local delivery</strong><small>In our service area</small></div>
+      <div><span>🧺</span><strong>Daily essentials</strong><small>One easy place to shop</small></div>
+      <div><span>💵</span><strong>Easy payment</strong><small>Cash or UPI</small></div>
+    </section>
+
+    <section class="shop-section" id="products">
+      <div class="section-heading">
+        <div><span class="eyebrow">OUR STORE</span><h2>Shop groceries</h2><p>Choose your items and add them to your cart.</p></div>
+        <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search products..." aria-label="Search products"></label>
+      </div>
+      <nav class="category-list" id="categories" aria-label="Product categories"></nav>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="service-banner">
+      <div><span class="eyebrow">NEAR YOUR HOME</span><h2>Local shopping. Simple delivery.</h2><p>We currently take orders for Chakiapara, Nanaighat and nearby areas in Darrang, Assam.</p></div>
+      <div class="pin">📍</div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">CI</span><span><strong>CI Grocery</strong><small>Freshness at your doorstep</small></span></a><p>Chakiapara, Nanaighat, Darrang, Assam</p><small>© <span id="year"></span> CI Grocery. All rights reserved.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">YOUR BASKET</span><h2>Your cart</h2></div><button class="icon-button" id="close-cart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-summary">
+      <div class="subtotal"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+      <small>Delivery charges, if any, will be confirmed before dispatch.</small>
+      <button class="checkout-button" id="checkout-button">Proceed to checkout</button>
+    </div>
+  </aside>
+
+  <section class="checkout-modal" id="checkout-modal" aria-hidden="true">
+    <div class="modal-head"><div><span class="eyebrow">ALMOST THERE</span><h2>Delivery details</h2></div><button class="icon-button" id="close-checkout" aria-label="Close checkout">×</button></div>
+    <form id="checkout-form">
+      <label>Full name<input name="customerName" required autocomplete="name" placeholder="Your name"></label>
+      <label>Mobile number<input name="phone" required inputmode="tel" pattern="[0-9+\-\s]{10,15}" placeholder="Your phone number"></label>
+      <label>Delivery address<textarea name="address" required rows="3" placeholder="House no., village, landmark..."></textarea></label>
+      <label>Payment method<select name="payment" id="payment" required><option value="Cash on Delivery">Cash on Delivery</option><option value="UPI">UPI</option></select></label>
+      <div class="upi-note" id="upi-note">For UPI orders, the UPI ID/payment details will be shared by the store after order confirmation. Do not send money to an unverified ID.</div>
+      <label>Order note (optional)<textarea name="note" rows="2" placeholder="Any special instructions?"></textarea></label>
+      <div class="checkout-total"><span>Order total</span><strong id="checkout-total">₹0</strong></div>
+      <button class="checkout-button" type="submit">Place order on WhatsApp</button>
+      <p class="privacy-note">Your order details will be sent to CI Grocery through WhatsApp.</p>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
